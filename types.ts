@@ -3,6 +3,7 @@ export interface Product {
   id: number;
   name: string;
   price: number;
+  mrp?: number;
   category: string;
   image: string;
   brandLogo?: string;
@@ -10,6 +11,11 @@ export interface Product {
   description?: string;
   brand?: string;
   deliveryTime?: number;
+  rating?: number;
+  reviewCount?: string;
+  tags?: string[];
+  unitPrice?: string;
+  options?: number;
   
   // Pet-specific properties
   listingType?: 'buy' | 'adopt';

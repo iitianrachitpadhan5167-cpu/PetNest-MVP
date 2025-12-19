@@ -112,3 +112,19 @@ export const CreditCardIcon: React.FC<IconProps> = ({ className }) => (
 export const SirenIcon: React.FC<IconProps> = ({ className }) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M12 22c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/><path d="M12 2v2"/><path d="M22 12h-2"/><path d="M4 12H2"/><path d="m15.5 15.5-1.06-1.06"/><path d="m9.56 9.56-1.06-1.06"/></svg>
 );
+
+export const StarIcon: React.FC<IconProps & { filled?: boolean }> = ({ className, filled = true }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" 
+         fill={filled ? "currentColor" : "none"} 
+         stroke="currentColor" strokeWidth={filled ? "1" : "2"}
+         strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+    </svg>
+);
+
+export const VegIcon: React.FC<IconProps> = ({ className }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+        <circle cx="12" cy="12" r="5" fill="currentColor" />
+    </svg>
+);

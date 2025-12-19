@@ -1,6 +1,5 @@
-
-import React, { useState } from 'react';
-import { HashRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom';
+import React from 'react';
+import { HashRouter, Routes, Route, Outlet, Navigate, useNavigate } from 'react-router-dom';
 import StartScreen from './screens/StartScreen';
 import LoginScreen from './screens/LoginScreen';
 import SignUpScreen from './screens/SignUpScreen';
@@ -13,15 +12,20 @@ import OrderSummaryScreen from './screens/OrderSummaryScreen';
 import PaymentScreen from './screens/PaymentScreen';
 import DashboardScreen from './screens/DashboardScreen';
 import ProfileScreen from './screens/ProfileScreen';
-import { CartProvider } from './context/CartContext';
-import { UserProvider, useUser, UserRole } from './context/UserContext';
+import ProductDetailScreen from './screens/ProductDetailScreen';
+import BookingScreen from './screens/BookingScreen';
+import { CartProvider, useCart } from './context/CartContext';
+import { UserProvider, useUser } from './context/UserContext';
 import CustomerBottomNav from './components/CustomerBottomNav';
 import ProfessionalBottomNav from './components/ProfessionalBottomNav';
-import AccountSwitcherModal from './components/AccountSwitcherModal';
-import { UserIcon as ProfileIcon } from './components/icons';
+import { UserIcon as ProfileIcon, ShoppingCartIcon } from './components/icons';
 
-const CustomerLayout: React.FC<{ onSwitchAccount: () => void }> = ({ onSwitchAccount }) => {
+const CustomerLayout: React.FC = () => {
   const { userName } = useUser();
+  const { getCartItemCount } = useCart();
+  const navigate = useNavigate();
+  const cartItemCount = getCartItemCount();
+
   return (
     <div className="relative w-full h-full flex flex-col">
       <header className="flex justify-between items-center p-4 bg-white border-b border-gray-100 sticky top-0 z-20">
@@ -36,10 +40,17 @@ const CustomerLayout: React.FC<{ onSwitchAccount: () => void }> = ({ onSwitchAcc
             <p className="text-sm text-gray-500">Hello, {userName}</p>
           </div>
         </div>
-        <button onClick={onSwitchAccount} className="p-2 rounded-full bg-gray-100 relative">
-          <ProfileIcon className="w-6 h-6 text-gray-700" />
-          <span className="absolute top-1 right-1 block h-2 w-2 rounded-full bg-green-500 ring-2 ring-white"></span>
-        </button>
+        <div className="flex items-center gap-4">
+          <button onClick={() => navigate('/app/cart')} className="p-2 rounded-full bg-gray-100 relative">
+            <ShoppingCartIcon className="w-6 h-6 text-gray-700" />
+            {cartItemCount > 0 && (
+                <span className="absolute -top-1 -right-1 block h-5 w-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center ring-2 ring-white">{cartItemCount}</span>
+            )}
+          </button>
+          <button onClick={() => navigate('/app/profile')} className="p-2 rounded-full bg-gray-100">
+            <ProfileIcon className="w-6 h-6 text-gray-700" />
+          </button>
+        </div>
       </header>
       <main className="flex-1 overflow-y-auto pb-20 bg-gray-50">
         <Outlet />
@@ -49,8 +60,9 @@ const CustomerLayout: React.FC<{ onSwitchAccount: () => void }> = ({ onSwitchAcc
   );
 };
 
-const ProfessionalLayout: React.FC<{ onSwitchAccount: () => void }> = ({ onSwitchAccount }) => {
+const ProfessionalLayout: React.FC = () => {
     const { userName, role } = useUser();
+    const navigate = useNavigate();
     return (
       <div className="relative w-full h-full flex flex-col">
         <header className="flex justify-between items-center p-4 bg-white border-b border-gray-100 sticky top-0 z-20">
@@ -61,7 +73,7 @@ const ProfessionalLayout: React.FC<{ onSwitchAccount: () => void }> = ({ onSwitc
             </h1>
             <p className="text-sm text-gray-500">Hello, {userName}</p>
           </div>
-          <button onClick={onSwitchAccount} className="p-2 rounded-full bg-gray-100">
+          <button onClick={() => navigate('/app/settings')} className="p-2 rounded-full bg-gray-100">
             <ProfileIcon className="w-6 h-6 text-gray-700" />
           </button>
         </header>
@@ -75,38 +87,37 @@ const ProfessionalLayout: React.FC<{ onSwitchAccount: () => void }> = ({ onSwitc
 
 const AppContainer: React.FC = () => {
     const { role } = useUser();
-    const [isSwitcherVisible, setSwitcherVisible] = useState(false);
 
     return (
         <div className="w-full max-w-sm h-full bg-white shadow-2xl overflow-hidden relative">
-            <HashRouter>
-                <Routes>
-                    <Route path="/" element={<StartScreen />} />
-                    <Route path="/login" element={<LoginScreen />} />
-                    <Route path="/signup" element={<SignUpScreen />} />
+            <Routes>
+                <Route path="/" element={<StartScreen />} />
+                <Route path="/login" element={<LoginScreen />} />
+                <Route path="/signup" element={<SignUpScreen />} />
 
-                    {role === 'customer' ? (
-                        <Route path="/app" element={<CustomerLayout onSwitchAccount={() => setSwitcherVisible(true)} />}>
-                            <Route path="home" element={<HomeScreen />} />
-                            <Route path="shop" element={<ShopScreen />} />
-                            <Route path="vet" element={<VetScreen />} />
-                            <Route path="pets" element={<PetsScreen />} />
-                            <Route path="cart" element={<CartScreen />} />
-                            <Route path="order-summary" element={<OrderSummaryScreen />} />
-                            <Route path="payment" element={<PaymentScreen />} />
-                             <Route index element={<Navigate to="home" replace />} />
-                        </Route>
-                    ) : (
-                         <Route path="/app" element={<ProfessionalLayout onSwitchAccount={() => setSwitcherVisible(true)} />}>
-                            <Route path="dashboard" element={<DashboardScreen />} />
-                            <Route path="schedule" element={<ProfileScreen />} />
-                            <Route path="settings" element={<ProfileScreen />} />
-                            <Route index element={<Navigate to="dashboard" replace />} />
-                        </Route>
-                    )}
-                </Routes>
-            </HashRouter>
-            {isSwitcherVisible && <AccountSwitcherModal onClose={() => setSwitcherVisible(false)} />}
+                {role === 'customer' ? (
+                    <Route path="/app" element={<CustomerLayout />}>
+                        <Route path="home" element={<HomeScreen />} />
+                        <Route path="shop" element={<ShopScreen />} />
+                        <Route path="vet" element={<VetScreen />} />
+                        <Route path="pets" element={<PetsScreen />} />
+                        <Route path="profile" element={<ProfileScreen />} />
+                        <Route path="cart" element={<CartScreen />} />
+                        <Route path="product/:id" element={<ProductDetailScreen />} />
+                        <Route path="booking" element={<BookingScreen />} />
+                        <Route path="order-summary" element={<OrderSummaryScreen />} />
+                        <Route path="payment" element={<PaymentScreen />} />
+                         <Route index element={<Navigate to="home" replace />} />
+                    </Route>
+                ) : (
+                     <Route path="/app" element={<ProfessionalLayout />}>
+                        <Route path="dashboard" element={<DashboardScreen />} />
+                        <Route path="schedule" element={<ProfileScreen />} />
+                        <Route path="settings" element={<ProfileScreen />} />
+                        <Route index element={<Navigate to="dashboard" replace />} />
+                    </Route>
+                )}
+            </Routes>
         </div>
     );
 }
@@ -116,7 +127,9 @@ function App() {
     <UserProvider>
       <CartProvider>
         <div className="h-screen w-screen flex justify-center bg-gray-200">
-            <AppContainer />
+            <HashRouter>
+                <AppContainer />
+            </HashRouter>
         </div>
       </CartProvider>
     </UserProvider>

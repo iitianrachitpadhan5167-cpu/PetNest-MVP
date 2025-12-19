@@ -1,24 +1,70 @@
-
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useMemo } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import CheckoutStepper from '../components/CheckoutStepper';
 import { ArrowLeftIcon } from '../components/icons';
 
+const SingleItemDisplay: React.FC<{ item: any; type: string }> = ({ item, type }) => {
+    const isPet = type === 'pet';
+    const isService = type === 'service';
+    return (
+        <div className="flex items-start">
+            {isPet && <img src={item.image} alt={item.name} className="w-16 h-16 rounded-lg object-cover mr-4" />}
+            {isService && (
+                 <div className="w-16 h-16 rounded-lg flex items-center justify-center mr-4 bg-purple-100">
+                    <span className="font-bold text-purple-600 text-lg">{item.doctor.initials}</span>
+                </div>
+            )}
+            <div className="flex-grow">
+                <p className="font-semibold text-gray-800">{item.name}</p>
+                {isPet && <p className="text-sm text-gray-500">{item.breed}</p>}
+                {isService && <p className="text-sm text-gray-500">{item.bookingDetails}</p>}
+            </div>
+            <p className="font-semibold text-gray-800">₹{item.price.toLocaleString()}</p>
+        </div>
+    );
+};
+
+const CartItemDisplay: React.FC<{ item: any }> = ({ item }) => (
+     <div className="flex items-start">
+        <div className="w-16 h-16 rounded-lg flex items-center justify-center mr-4 bg-gray-100">
+            <span className="font-bold text-gray-500 text-sm">{item.name.split(' ')[0]}</span>
+        </div>
+        <div className="flex-grow">
+            <p className="font-semibold text-gray-800">{item.name}</p>
+            <p className="text-sm text-gray-500">Qty: {item.quantity}</p>
+        </div>
+        <p className="font-semibold text-gray-800">₹{(item.price * item.quantity).toLocaleString()}</p>
+    </div>
+)
+
 const OrderSummaryScreen: React.FC = () => {
     const { cartItems, getCartTotal } = useCart();
     const navigate = useNavigate();
+    const location = useLocation();
 
-    const deliveryFee = 29;
+    const { summaryItems, itemTotal, checkoutType } = useMemo(() => {
+        const singleItem = location.state?.item;
+        const type = location.state?.type;
+        
+        if (singleItem && type) {
+            return { summaryItems: [{...singleItem, quantity: 1}], itemTotal: singleItem.price, checkoutType: type };
+        }
+        return { summaryItems: cartItems, itemTotal: getCartTotal(), checkoutType: 'cart' };
+    }, [location.state, cartItems, getCartTotal]);
+
+    const deliveryFee = checkoutType === 'cart' ? 29 : 0;
     const platformFee = 6;
-    const total = getCartTotal();
-    const grandTotal = total + deliveryFee + platformFee;
+    const grandTotal = itemTotal + deliveryFee + platformFee;
 
-    if (cartItems.length === 0 && window.location.hash.includes('order-summary')) {
-        // Redirect to cart if it becomes empty while on this screen
+    if (summaryItems.length === 0 && window.location.hash.includes('order-summary')) {
         navigate('/app/cart', { replace: true });
         return null;
     }
+
+    const handleContinue = () => {
+        navigate('/app/payment', { state: { total: grandTotal } });
+    };
 
     return (
         <div className="flex flex-col h-full bg-gray-50">
@@ -35,7 +81,7 @@ const OrderSummaryScreen: React.FC = () => {
                 {/* Delivery Address Section */}
                 <div className="bg-white p-4 rounded-xl shadow-sm">
                     <div className="flex justify-between items-center">
-                        <h3 className="font-bold text-gray-800">Deliver to:</h3>
+                        <h3 className="font-bold text-gray-800">{checkoutType === 'service' ? 'Service Address' : 'Deliver to:'}</h3>
                         <button className="border border-gray-300 text-blue-600 font-semibold px-4 py-1 rounded-lg text-sm">Change</button>
                     </div>
                     <div className="mt-2 text-gray-600 text-sm">
@@ -45,18 +91,11 @@ const OrderSummaryScreen: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Items in Cart Section */}
+                {/* Items Section */}
                 <div className="bg-white p-4 rounded-xl shadow-sm">
-                    {cartItems.map((item, index) => (
-                        <div key={item.id} className={`flex items-start ${index < cartItems.length - 1 ? 'pb-4 mb-4 border-b' : ''}`}>
-                            <div className={`w-16 h-16 rounded-lg flex items-center justify-center mr-4 bg-gray-100`}>
-                                <span className="font-bold text-gray-500 text-sm">{item.name.split(' ')[0]}</span>
-                            </div>
-                            <div className="flex-grow">
-                                <p className="font-semibold text-gray-800">{item.name}</p>
-                                <p className="text-sm text-gray-500">Qty: {item.quantity}</p>
-                            </div>
-                            <p className="font-semibold text-gray-800">₹{(item.price * item.quantity).toLocaleString()}</p>
+                    {summaryItems.map((item, index) => (
+                        <div key={item.id} className={`${index < summaryItems.length - 1 ? 'pb-4 mb-4 border-b' : ''}`}>
+                            {checkoutType === 'cart' ? <CartItemDisplay item={item} /> : <SingleItemDisplay item={item} type={checkoutType} />}
                         </div>
                     ))}
                 </div>
@@ -65,8 +104,8 @@ const OrderSummaryScreen: React.FC = () => {
                  <div className="bg-white p-4 rounded-xl shadow-sm">
                     <h3 className="font-bold text-lg mb-3">Price Details</h3>
                     <div className="space-y-2 text-gray-600">
-                        <div className="flex justify-between"><span>Price ({cartItems.length} items)</span><span>₹{total.toFixed(2)}</span></div>
-                        <div className="flex justify-between"><span>Delivery Fee</span><span>₹{deliveryFee.toFixed(2)}</span></div>
+                        <div className="flex justify-between"><span>Price ({summaryItems.length} item{summaryItems.length > 1 ? 's' : ''})</span><span>₹{itemTotal.toFixed(2)}</span></div>
+                        {deliveryFee > 0 && <div className="flex justify-between"><span>Delivery Fee</span><span>₹{deliveryFee.toFixed(2)}</span></div>}
                         <div className="flex justify-between"><span>Platform Fee</span><span>₹{platformFee.toFixed(2)}</span></div>
                     </div>
                     <div className="flex justify-between items-center mt-4 pt-4 border-t border-gray-200">
@@ -83,7 +122,7 @@ const OrderSummaryScreen: React.FC = () => {
                         <p className="text-2xl font-bold">₹{grandTotal.toFixed(2)}</p>
                      </div>
                     <button
-                        onClick={() => navigate('/app/payment')}
+                        onClick={handleContinue}
                         className="w-1/2 bg-yellow-500 text-black font-bold py-4 rounded-xl text-lg shadow-lg shadow-yellow-500/30"
                     >
                         Continue

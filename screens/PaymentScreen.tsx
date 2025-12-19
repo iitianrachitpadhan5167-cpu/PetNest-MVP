@@ -1,6 +1,5 @@
-
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { ArrowLeftIcon, CreditCardIcon, CashIcon } from '../components/icons';
 
@@ -14,21 +13,18 @@ const RadioInput = ({ id, name, value, checked, onChange, children }: any) => (
 
 
 const PaymentScreen: React.FC = () => {
-    const { getCartTotal, clearCart } = useCart();
+    const { clearCart } = useCart();
     const navigate = useNavigate();
+    const location = useLocation();
     const [selectedMethod, setSelectedMethod] = useState('gpay');
 
-    const itemTotal = getCartTotal();
-    const deliveryFee = 29;
-    const platformFee = 6;
-    const codCharge = 9;
-
-    const baseTotal = itemTotal + deliveryFee + platformFee;
-    const finalTotal = selectedMethod === 'cod' ? baseTotal + codCharge : baseTotal;
-
+    const baseTotal = location.state?.total || 0;
+    const codCharge = selectedMethod === 'cod' ? 9 : 0;
+    const finalTotal = baseTotal + codCharge;
+    
     const handlePlaceOrder = () => {
         alert("Success!\nOrder Placed! Order ID: #PN2025");
-        clearCart();
+        clearCart(); // Clear cart regardless of what was purchased
         navigate('/app/home', { replace: true });
     };
 
@@ -84,7 +80,7 @@ const PaymentScreen: React.FC = () => {
                                 <CashIcon className="w-6 h-6 text-gray-500 mr-3" />
                                 <div>
                                     <p className="font-semibold text-gray-800">Cash on Delivery</p>
-                                    <p className="text-xs text-orange-600">A fee of ₹9 will be charged</p>
+                                    {codCharge > 0 && <p className="text-xs text-orange-600">A fee of ₹{codCharge} will be charged</p>}
                                 </div>
                              </div>
                         </RadioInput>

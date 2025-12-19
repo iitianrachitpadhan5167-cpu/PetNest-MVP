@@ -1,10 +1,23 @@
-
 import React, { useState, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { MOCK_DOCTORS } from '../data';
 import type { Doctor } from '../types';
 import { SirenIcon } from '../components/icons';
 
-const DoctorCard: React.FC<{ doctor: Doctor }> = ({ doctor }) => (
+const DoctorCard: React.FC<{ doctor: Doctor }> = ({ doctor }) => {
+    const navigate = useNavigate();
+
+    const handleBooking = (visitType: 'Clinic' | 'Home', price: number) => {
+        const service = {
+            id: `doc-${doctor.id}-${visitType}`,
+            name: `${visitType} Visit with ${doctor.name}`,
+            price: price,
+            doctor: doctor,
+        }
+        navigate('/app/booking', { state: { service } });
+    };
+
+    return (
     <div className="bg-white p-4 rounded-xl shadow-sm">
         <div className="flex items-start">
             <div className="w-12 h-12 rounded-full bg-purple-200 text-purple-700 font-bold flex items-center justify-center mr-4 text-xl">
@@ -22,17 +35,18 @@ const DoctorCard: React.FC<{ doctor: Doctor }> = ({ doctor }) => (
             </div>
         </div>
         <div className="flex gap-3 mt-4">
-            <button className="flex-1 bg-blue-50 text-blue-700 font-bold py-3 rounded-lg text-center">
+            <button onClick={() => handleBooking('Clinic', doctor.clinicPrice)} className="flex-1 bg-blue-50 text-blue-700 font-bold py-3 rounded-lg text-center">
                 <p>CLINIC VISIT</p>
                 <p>₹{doctor.clinicPrice}</p>
             </button>
-            <button className="flex-1 bg-blue-600 text-white font-bold py-3 rounded-lg text-center">
+            <button onClick={() => handleBooking('Home', doctor.homePrice)} className="flex-1 bg-blue-600 text-white font-bold py-3 rounded-lg text-center">
                 <p>HOME VISIT</p>
                 <p>₹{doctor.homePrice}</p>
             </button>
         </div>
     </div>
-);
+    )
+};
 
 const specialties = ['All', 'General Surgeon', 'Dermatology', 'Nutritionist', 'Orthopedics', 'Cardiology', 'General Physician'];
 
