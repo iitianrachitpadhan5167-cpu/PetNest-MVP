@@ -1,8 +1,8 @@
 
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { MOCK_DOCTORS } from '../data';
 import type { Doctor } from '../types';
-import { VetIcon } from '../components/icons';
+import { SirenIcon } from '../components/icons';
 
 const DoctorCard: React.FC<{ doctor: Doctor }> = ({ doctor }) => (
     <div className="bg-white p-4 rounded-xl shadow-sm">
@@ -34,22 +34,65 @@ const DoctorCard: React.FC<{ doctor: Doctor }> = ({ doctor }) => (
     </div>
 );
 
+const specialties = ['All', 'General Surgeon', 'Dermatology', 'Nutritionist', 'Orthopedics', 'Cardiology', 'General Physician'];
+
 const VetScreen: React.FC = () => {
+    const [activeSpecialty, setActiveSpecialty] = useState('All');
+
+    const filteredDoctors = useMemo(() => {
+        if (activeSpecialty === 'All') {
+            return MOCK_DOCTORS;
+        }
+        return MOCK_DOCTORS.filter(doc => doc.specialty === activeSpecialty);
+    }, [activeSpecialty]);
+
     return (
-        <div className="p-4 space-y-6">
-            <div className="bg-red-50 p-4 rounded-xl flex justify-between items-center">
-                <div>
-                    <h2 className="font-bold text-red-700">Medical Emergency?</h2>
-                    <p className="text-sm text-red-600">Connect with a vet in 2 mins</p>
-                    <button className="mt-2 bg-red-500 text-white font-bold px-4 py-2 rounded-lg">SOS Call Now</button>
-                </div>
-                <VetIcon className="w-12 h-12 text-red-400" />
+        <div className="space-y-6">
+             <div className="p-4">
+                <h1 className="text-2xl font-bold text-gray-800">Consult a Specialist</h1>
+                <p className="text-gray-500">Find the right doctor for your pet's needs.</p>
             </div>
 
-            <div>
-                <h2 className="text-lg font-bold text-gray-800 mb-3">Available Doctors</h2>
+            <div className="px-4">
+                 <div className="bg-gradient-to-r from-red-500 to-orange-500 p-4 rounded-xl flex justify-between items-center text-white shadow-lg shadow-red-500/30">
+                    <div>
+                        <h2 className="font-bold">Medical Emergency?</h2>
+                        <p className="text-sm opacity-90">Connect with a vet in 2 mins</p>
+                        <button className="mt-3 bg-white text-red-600 font-bold px-4 py-2 rounded-lg text-sm flex items-center gap-2">
+                            <SirenIcon className="w-4 h-4" />
+                            SOS Call Now
+                        </button>
+                    </div>
+                    <SirenIcon className="w-16 h-16 text-white opacity-20" />
+                </div>
+            </div>
+
+            <div className="sticky top-0 bg-gray-50 py-2 z-10">
+                <div className="flex space-x-3 overflow-x-auto px-4 pb-2 scrollbar-hide">
+                    {specialties.map(specialty => (
+                        <button
+                          key={specialty}
+                          onClick={() => setActiveSpecialty(specialty)}
+                          className={`px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-colors ${
+                            activeSpecialty === specialty ? 'bg-blue-600 text-white shadow-md shadow-blue-500/30' : 'bg-white text-gray-700 shadow-sm'
+                          }`}
+                        >
+                          {specialty}
+                        </button>
+                    ))}
+                </div>
+            </div>
+
+            <div className="px-4 pb-4">
+                <h2 className="text-lg font-bold text-gray-800 mb-3">{activeSpecialty === 'All' ? 'Available Doctors' : `${activeSpecialty}s`}</h2>
                 <div className="space-y-4">
-                    {MOCK_DOCTORS.map(doc => <DoctorCard key={doc.id} doctor={doc} />)}
+                    {filteredDoctors.length > 0 ? (
+                        filteredDoctors.map(doc => <DoctorCard key={doc.id} doctor={doc} />)
+                    ) : (
+                        <div className="text-center text-gray-500 pt-8">
+                            <p>No doctors found for this specialty.</p>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

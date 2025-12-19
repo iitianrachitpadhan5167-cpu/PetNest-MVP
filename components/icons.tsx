@@ -38,7 +38,11 @@ export const ArrowLeftIcon: React.FC<IconProps> = ({ className }) => (
 );
 
 export const VetIcon: React.FC<IconProps> = ({ className }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M14 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2"/><path d="M8 12h6"/><path d="M11 9v6"/><path d="M22 12h-8"/><path d="m18 16 4-4-4-4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M12 11v4"/>
+        <path d="M10 13h4"/>
+    </svg>
 );
 
 export const PetsIcon: React.FC<IconProps> = ({ className }) => (
@@ -103,4 +107,8 @@ export const CashIcon: React.FC<IconProps> = ({ className }) => (
 
 export const CreditCardIcon: React.FC<IconProps> = ({ className }) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+);
+
+export const SirenIcon: React.FC<IconProps> = ({ className }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M12 22c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/><path d="M12 2v2"/><path d="M22 12h-2"/><path d="M4 12H2"/><path d="m15.5 15.5-1.06-1.06"/><path d="m9.56 9.56-1.06-1.06"/></svg>
 );
