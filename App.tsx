@@ -1,5 +1,6 @@
+
 import React, { useState } from 'react';
-import { BrowserRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom';
 import StartScreen from './screens/StartScreen';
 import LoginScreen from './screens/LoginScreen';
 import SignUpScreen from './screens/SignUpScreen';
@@ -78,7 +79,7 @@ const AppContainer: React.FC = () => {
 
     return (
         <div className="w-full max-w-sm h-full bg-white shadow-2xl overflow-hidden relative">
-            <BrowserRouter>
+            <HashRouter>
                 <Routes>
                     <Route path="/" element={<StartScreen />} />
                     <Route path="/login" element={<LoginScreen />} />
@@ -104,7 +105,7 @@ const AppContainer: React.FC = () => {
                         </Route>
                     )}
                 </Routes>
-            </BrowserRouter>
+            </HashRouter>
             {isSwitcherVisible && <AccountSwitcherModal onClose={() => setSwitcherVisible(false)} />}
         </div>
     );
