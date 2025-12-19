@@ -1,0 +1,62 @@
+
+export interface Product {
+  id: number;
+  name: string;
+  price: number;
+  category: string;
+  image: string;
+  brandLogo?: string;
+  weight?: string;
+  description?: string;
+  brand?: string;
+  deliveryTime?: number;
+  
+  // Pet-specific properties
+  listingType?: 'buy' | 'adopt';
+  breed?: string;
+  age?: string;
+  gender?: 'Male' | 'Female';
+  verified?: boolean;
+}
+
+export interface CartItem extends Product {
+  quantity: number;
+}
+
+export interface Service {
+    id: number;
+    name: string;
+    duration: string;
+    price: number;
+    icon: string; // Using string for icon name for simplicity
+}
+
+export interface Doctor {
+    id: number;
+    name: string;
+    specialty: string;
+    experience: number;
+    distance: number;
+    rating: number;
+    initials: string;
+    clinicPrice: number;
+    homePrice: number;
+}
+
+export interface Appointment {
+    id: number;
+    petName: string;
+    ownerName: string;
+    service: string;
+    time: string;
+    status: 'Confirmed' | 'Pending';
+}
+
+export interface SellerOrder {
+    id: number;
+    orderNumber: string;
+    customerName: string;
+    items: string;
+    price: number;
+    status: 'New' | 'Packed';
+}

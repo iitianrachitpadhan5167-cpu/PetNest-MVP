@@ -1,0 +1,5 @@
+{
+  "name": "PetNest",
+  "description": "A high-fidelity frontend prototype for the PetNest app, designed for a VC pitch. It showcases features like pet/product shopping, service booking, and a personalized user dashboard.",
+  "requestFramePermissions": []
+}
