@@ -1,7 +1,9 @@
 
 import React, { useState } from 'react';
 import { HashRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom';
+import StartScreen from './screens/StartScreen';
 import LoginScreen from './screens/LoginScreen';
+import SignUpScreen from './screens/SignUpScreen';
 import HomeScreen from './screens/HomeScreen';
 import ShopScreen from './screens/ShopScreen';
 import VetScreen from './screens/VetScreen';
@@ -79,7 +81,10 @@ const AppContainer: React.FC = () => {
         <div className="w-full max-w-sm h-full bg-white shadow-2xl overflow-hidden relative">
             <HashRouter>
                 <Routes>
-                    <Route path="/" element={<LoginScreen />} />
+                    <Route path="/" element={<StartScreen />} />
+                    <Route path="/login" element={<LoginScreen />} />
+                    <Route path="/signup" element={<SignUpScreen />} />
+
                     {role === 'customer' ? (
                         <Route path="/app" element={<CustomerLayout onSwitchAccount={() => setSwitcherVisible(true)} />}>
                             <Route path="home" element={<HomeScreen />} />
