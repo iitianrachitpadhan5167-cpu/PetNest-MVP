@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
@@ -23,9 +24,9 @@ const PaymentScreen: React.FC = () => {
     const finalTotal = baseTotal + codCharge;
     
     const handlePlaceOrder = () => {
-        alert("Success!\nOrder Placed! Order ID: #PN2025");
+        const orderId = 'PN' + Math.floor(Math.random() * 90000) + 10000;
         clearCart(); // Clear cart regardless of what was purchased
-        navigate('/app/home', { replace: true });
+        navigate(`/app/tracking/${orderId}`, { replace: true });
     };
 
     return (

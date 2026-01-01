@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { HashRouter, Routes, Route, Outlet, Navigate, useNavigate } from 'react-router-dom';
 import StartScreen from './screens/StartScreen';
@@ -10,6 +11,7 @@ import PetsScreen from './screens/PetsScreen';
 import CartScreen from './screens/CartScreen';
 import OrderSummaryScreen from './screens/OrderSummaryScreen';
 import PaymentScreen from './screens/PaymentScreen';
+import OrderTrackingScreen from './screens/OrderTrackingScreen';
 import DashboardScreen from './screens/DashboardScreen';
 import ProfileScreen from './screens/ProfileScreen';
 import ProductDetailScreen from './screens/ProductDetailScreen';
@@ -32,7 +34,7 @@ const CustomerLayout: React.FC = () => {
         <div>
           <h1 className="font-bold text-xl text-blue-600 flex items-center gap-2">
              <span className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-blue-600"><circle cx="11" cy="4" r="2" /><circle cx="18" cy="8" r="2" /><circle cx="20" cy="16" r="2" /><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-7 0V15a5 5 0 0 1 5-5Z" /></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-blue-600"><circle cx="11" cy="4" r="2" /><circle cx="18" cy="8" r="2" /><circle cx="20"cy="16" r="2" /><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-7 0V15a5 5 0 0 1 5-5Z" /></svg>
              </span>
              PetNest
           </h1>
@@ -107,6 +109,7 @@ const AppContainer: React.FC = () => {
                         <Route path="booking" element={<BookingScreen />} />
                         <Route path="order-summary" element={<OrderSummaryScreen />} />
                         <Route path="payment" element={<PaymentScreen />} />
+                        <Route path="tracking/:orderId" element={<OrderTrackingScreen />} />
                          <Route index element={<Navigate to="home" replace />} />
                     </Route>
                 ) : (
