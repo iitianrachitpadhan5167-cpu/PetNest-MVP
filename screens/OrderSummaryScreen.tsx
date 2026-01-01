@@ -1,3 +1,4 @@
+
 import React, { useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
@@ -63,7 +64,7 @@ const OrderSummaryScreen: React.FC = () => {
     }
 
     const handleContinue = () => {
-        navigate('/app/payment', { state: { total: grandTotal } });
+        navigate('/app/payment', { state: { total: grandTotal, checkoutType: checkoutType } });
     };
 
     return (

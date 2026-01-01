@@ -66,3 +66,13 @@ export interface SellerOrder {
     price: number;
     status: 'New' | 'Packed';
 }
+
+export interface UserBooking {
+    id: number;
+    doctorName: string;
+    serviceName: string;
+    date: string;
+    time: string;
+    status: 'upcoming' | 'completed';
+    doctorInitials: string;
+}

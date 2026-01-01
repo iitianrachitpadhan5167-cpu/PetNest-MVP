@@ -1,7 +1,8 @@
 
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { SearchIcon, PawPrintIcon, VetIcon, UserIcon, HomeIcon } from '../components/icons';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { SearchIcon, PawPrintIcon, VetIcon, UserIcon, HomeIcon, CheckCircleIcon } from '../components/icons';
 import { MOCK_SERVICES, MOCK_PRODUCTS } from '../data';
 import type { Service } from '../types';
 import ProductCard from '../components/ProductCard';
@@ -60,9 +61,38 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
 
 const HomeScreen: React.FC = () => {
     const bestsellers = MOCK_PRODUCTS.filter(p => ['Food & Treats', 'Toys', 'Pharmacy'].includes(p.category));
+    const location = useLocation();
+    const navigate = useNavigate();
+    const [showSuccess, setShowSuccess] = useState(location.state?.bookingSuccess || false);
+    
+    useEffect(() => {
+        if (showSuccess) {
+            const timer = setTimeout(() => {
+                setShowSuccess(false);
+                // Clean up state from history to prevent message from reappearing on navigation
+                navigate(location.pathname, { replace: true, state: {} });
+            }, 3000);
+            return () => clearTimeout(timer);
+        }
+    }, [showSuccess, navigate, location.pathname]);
+
 
   return (
     <div className="p-4 space-y-6">
+       <AnimatePresence>
+            {showSuccess && (
+                <motion.div
+                    initial={{ opacity: 0, y: -20, scale: 0.9 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 20, scale: 0.9 }}
+                    transition={{ duration: 0.3 }}
+                    className="fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-green-100 text-green-800 font-bold py-3 px-6 rounded-full shadow-lg border border-green-200 flex items-center gap-2"
+                >
+                    <CheckCircleIcon className="w-5 h-5" />
+                    <span>Booking Confirmed!</span>
+                </motion.div>
+            )}
+        </AnimatePresence>
       <div className="relative">
         <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
         <input

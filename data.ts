@@ -1,5 +1,5 @@
 
-import type { Product, Service, Doctor, Appointment, SellerOrder } from './types';
+import type { Product, Service, Doctor, Appointment, SellerOrder, UserBooking } from './types';
 
 export const MOCK_PRODUCTS: Product[] = [
   // Pets for Purchase
@@ -81,4 +81,11 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
 export const MOCK_SELLER_ORDERS: SellerOrder[] = [
     { id: 1, orderNumber: '#1001', customerName: 'Alice W.', items: '2x Royal Canin Adult', price: 5600, status: 'New' },
     { id: 2, orderNumber: '#1002', customerName: 'Bob B.', items: '1x Squeaky Bone', price: 299, status: 'Packed' },
+];
+
+export const MOCK_USER_BOOKINGS: UserBooking[] = [
+    { id: 1, doctorName: 'Dr. Sarah Wilson', serviceName: 'Clinic Visit', date: 'Tomorrow', time: '11:00 AM', status: 'upcoming', doctorInitials: 'SW' },
+    { id: 2, doctorName: 'Dr. Priya Sharma', serviceName: 'Home Visit', date: 'Oct 28', time: '02:00 PM', status: 'upcoming', doctorInitials: 'PS' },
+    { id: 3, doctorName: 'Dr. Amit Patel', serviceName: 'Clinic Visit', date: 'Sep 15', time: '09:00 AM', status: 'completed', doctorInitials: 'AP' },
+    { id: 4, doctorName: 'Dr. Sarah Wilson', serviceName: 'Home Visit', date: 'Aug 02', time: '04:00 PM', status: 'completed', doctorInitials: 'SW' },
 ];
