@@ -6,7 +6,7 @@ import LoginScreen from './screens/LoginScreen';
 import SignUpScreen from './screens/SignUpScreen';
 import HomeScreen from './screens/HomeScreen';
 import ShopScreen from './screens/ShopScreen';
-import VetScreen from './screens/VetScreen';
+import ServicesScreen from './screens/ServicesScreen';
 import PetsScreen from './screens/PetsScreen';
 import CartScreen from './screens/CartScreen';
 import OrderSummaryScreen from './screens/OrderSummaryScreen';
@@ -15,6 +15,7 @@ import OrderTrackingScreen from './screens/OrderTrackingScreen';
 import DashboardScreen from './screens/DashboardScreen';
 import ProfileScreen from './screens/ProfileScreen';
 import ProductDetailScreen from './screens/ProductDetailScreen';
+import PetDetailScreen from './screens/PetDetailScreen';
 import BookingScreen from './screens/BookingScreen';
 import { CartProvider, useCart } from './context/CartContext';
 import { UserProvider, useUser } from './context/UserContext';
@@ -101,11 +102,12 @@ const AppContainer: React.FC = () => {
                     <Route path="/app" element={<CustomerLayout />}>
                         <Route path="home" element={<HomeScreen />} />
                         <Route path="shop" element={<ShopScreen />} />
-                        <Route path="vet" element={<VetScreen />} />
+                        <Route path="services" element={<ServicesScreen />} />
                         <Route path="pets" element={<PetsScreen />} />
                         <Route path="profile" element={<ProfileScreen />} />
                         <Route path="cart" element={<CartScreen />} />
                         <Route path="product/:id" element={<ProductDetailScreen />} />
+                        <Route path="pet/:id" element={<PetDetailScreen />} />
                         <Route path="booking" element={<BookingScreen />} />
                         <Route path="order-summary" element={<OrderSummaryScreen />} />
                         <Route path="payment" element={<PaymentScreen />} />

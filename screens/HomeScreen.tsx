@@ -2,12 +2,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { SearchIcon, PawPrintIcon, VetIcon, UserIcon, HomeIcon, CheckCircleIcon } from '../components/icons';
+import { SearchIcon, PawPrintIcon, VetIcon, UserIcon, HomeIcon, CheckCircleIcon, VideoIcon } from '../components/icons';
 import { MOCK_SERVICES, MOCK_PRODUCTS } from '../data';
 import type { Service } from '../types';
 import ProductCard from '../components/ProductCard';
 
-const serviceIcons: { [key: string]: React.FC<any> } = { VetIcon, PawPrintIcon, UserIcon, HomeIcon };
+const serviceIcons: { [key: string]: React.FC<any> } = { VetIcon, PawPrintIcon, UserIcon, HomeIcon, VideoIcon };
 
 const offerImages = [
   'https://placehold.co/600x300/E0F2FE/0891B2?text=50%25+OFF%0APet+Food',
@@ -63,24 +63,32 @@ const HomeScreen: React.FC = () => {
     const bestsellers = MOCK_PRODUCTS.filter(p => ['Food & Treats', 'Toys', 'Pharmacy'].includes(p.category));
     const location = useLocation();
     const navigate = useNavigate();
-    const [showSuccess, setShowSuccess] = useState(location.state?.bookingSuccess || false);
+    const [successMessage, setSuccessMessage] = useState('');
     
     useEffect(() => {
-        if (showSuccess) {
+        let message = '';
+        if (location.state?.bookingSuccess) {
+            message = 'Booking Confirmed!';
+        } else if (location.state?.petBookingSuccess) {
+            message = 'Pet Booking Confirmed!';
+        }
+
+        if (message) {
+            setSuccessMessage(message);
             const timer = setTimeout(() => {
-                setShowSuccess(false);
-                // Clean up state from history to prevent message from reappearing on navigation
+                setSuccessMessage('');
+                // Clean up state from history
                 navigate(location.pathname, { replace: true, state: {} });
             }, 3000);
             return () => clearTimeout(timer);
         }
-    }, [showSuccess, navigate, location.pathname]);
+    }, [location.state, navigate, location.pathname]);
 
 
   return (
     <div className="p-4 space-y-6">
        <AnimatePresence>
-            {showSuccess && (
+            {successMessage && (
                 <motion.div
                     initial={{ opacity: 0, y: -20, scale: 0.9 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -89,7 +97,7 @@ const HomeScreen: React.FC = () => {
                     className="fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-green-100 text-green-800 font-bold py-3 px-6 rounded-full shadow-lg border border-green-200 flex items-center gap-2"
                 >
                     <CheckCircleIcon className="w-5 h-5" />
-                    <span>Booking Confirmed!</span>
+                    <span>{successMessage}</span>
                 </motion.div>
             )}
         </AnimatePresence>
@@ -107,7 +115,7 @@ const HomeScreen: React.FC = () => {
       <div>
         <div className="flex justify-between items-center mb-3">
             <h2 className="text-lg font-bold text-gray-800">Services near you</h2>
-            <Link to="/app/vet" className="text-sm font-bold text-blue-600">SEE ALL</Link>
+            <Link to="/app/services" className="text-sm font-bold text-blue-600">SEE ALL</Link>
         </div>
         <div className="flex overflow-x-auto pb-2 -mx-4 px-4">
           {MOCK_SERVICES.map(service => (

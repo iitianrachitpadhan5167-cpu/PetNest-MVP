@@ -26,11 +26,13 @@ const PaymentScreen: React.FC = () => {
     
     const handlePlaceOrder = () => {
         const isServiceBooking = checkoutType === 'service';
+        const isPetBooking = checkoutType === 'pet_booking';
 
         const finalize = () => {
             if (isServiceBooking) {
-                // Navigate to a home page with success message for services
                 navigate('/app/home', { replace: true, state: { bookingSuccess: true } });
+            } else if (isPetBooking) {
+                navigate('/app/home', { replace: true, state: { petBookingSuccess: true } });
             } else {
                 // Navigate to tracking for products/pets
                 const orderId = 'PN' + Math.floor(Math.random() * 90000) + 10000;
@@ -95,7 +97,7 @@ const PaymentScreen: React.FC = () => {
                     </div>
 
                     {/* COD Section is only available for product orders */}
-                    {checkoutType !== 'service' && (
+                    {checkoutType === 'cart' && (
                         <div className="bg-white rounded-xl overflow-hidden shadow-sm">
                              <RadioInput id="cod" name="payment" value="cod" checked={selectedMethod === 'cod'} onChange={(e) => setSelectedMethod(e.target.value)}>
                                  <div className="flex items-center">

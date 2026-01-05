@@ -3,17 +3,17 @@ import type { Product, Service, Doctor, Appointment, SellerOrder, UserBooking } 
 
 export const MOCK_PRODUCTS: Product[] = [
   // Pets for Purchase
-  { id: 1, name: 'Simba', price: 25000, category: 'Pets', image: 'https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&q=80', listingType: 'buy', breed: 'Golden Retriever', age: '2 mos', gender: 'Male', verified: true, description: 'Playful and friendly puppy.' },
-  { id: 2, name: 'Luna', price: 35000, category: 'Pets', image: 'https://images.unsplash.com/photo-1547407139-3c921a66005c?w=400&q=80', listingType: 'buy', breed: 'Siberian Husky', age: '3 mos', gender: 'Female', verified: true, description: 'Energetic and striking blue eyes.' },
-  { id: 3, name: 'Leo', price: 18000, category: 'Pets', image: 'https://images.unsplash.com/photo-1574158622682-e40e69841006?w=400&q=80', listingType: 'buy', breed: 'Persian Cat', age: '4 mos', gender: 'Male', verified: true, description: 'Calm and affectionate lap cat.' },
-  { id: 4, name: 'Max', price: 22000, category: 'Pets', image: 'https://images.unsplash.com/photo-1583337130417-2346040878b2?w=400&q=80', listingType: 'buy', breed: 'German Shepherd', age: '2 mos', gender: 'Male', verified: true, description: 'Intelligent and highly trainable.' },
+  { id: 1, name: 'Simba', price: 25000, category: 'Pets', image: 'https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&q=80', listingType: 'buy', breed: 'Golden Retriever', age: '2 mos', gender: 'Male', verified: true, description: 'Simba is a playful and friendly Golden Retriever puppy. He is well-socialized with children and other pets, fully vaccinated, and comes from a line of champion show dogs. He loves fetch and cuddles.', videoUrl: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4', advancePrice: 5000, breederInfo: { name: 'Happy Paws Kennel', location: 'Koramangala, Bengaluru' } },
+  { id: 2, name: 'Luna', price: 35000, category: 'Pets', image: 'https://images.unsplash.com/photo-154740713L9-3c921a66005c?w=400&q=80', listingType: 'buy', breed: 'Siberian Husky', age: '3 mos', gender: 'Female', verified: true, description: 'Luna is an energetic Siberian Husky with striking blue eyes. She is adventurous, intelligent, and would be a great companion for an active family. She is leash-trained and crate-trained.', videoUrl: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4', advancePrice: 7000, breederInfo: { name: 'Arctic Wonders Huskies', location: 'Whitefield, Bengaluru' } },
+  { id: 3, name: 'Leo', price: 18000, category: 'Pets', image: 'https://images.unsplash.com/photo-1574158622682-e40e69841006?w=400&q=80', listingType: 'buy', breed: 'Persian Cat', age: '4 mos', gender: 'Male', verified: true, description: 'Leo is a calm and affectionate Persian kitten. He has a beautiful long coat and loves to be pampered. He is litter-trained and enjoys quiet afternoons on the couch.', videoUrl: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', advancePrice: 4000, breederInfo: { name: 'Royal Paws Cattery', location: 'Indiranagar, Bengaluru' } },
+  { id: 4, name: 'Max', price: 22000, category: 'Pets', image: 'https://images.unsplash.com/photo-1583337130417-2346040878b2?w=400&q=80', listingType: 'buy', breed: 'German Shepherd', age: '2 mos', gender: 'Male', verified: true, description: 'Max is an intelligent and highly trainable German Shepherd puppy. He is alert, loyal, and shows great potential for obedience training. Comes from a working line with excellent temperament.', videoUrl: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4', advancePrice: 5000, breederInfo: { name: 'K-9 Guardians', location: 'HSR Layout, Bengaluru' } },
 
   // Pets for Adoption
-  { id: 16, name: 'Buddy', price: 1500, category: 'Pets', image: 'https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=400&q=80', listingType: 'adopt', breed: 'Indie Mix', age: '1 yr', gender: 'Male', verified: true, description: 'A friendly stray looking for a home.' },
-  { id: 17, name: 'Lucy', price: 1000, category: 'Pets', image: 'https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?w=400&q=80', listingType: 'adopt', breed: 'Domestic Short Hair', age: '6 mos', gender: 'Female', verified: true, description: 'Loves to cuddle and play.' },
-  { id: 18, name: 'Rocky', price: 2000, category: 'Pets', image: 'https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=400&q=80', listingType: 'adopt', breed: 'Labrador Mix', age: '2 yrs', gender: 'Male', verified: true, description: 'Loves fetch and long walks.' },
-  { id: 19, name: 'Misty', price: 1000, category: 'Pets', image: 'https://images.unsplash.com/photo-1513245543132-31f507416b26?w=400&q=80', listingType: 'adopt', breed: 'Calico Cat', age: '1.5 yrs', gender: 'Female', verified: true, description: 'Independent but sweet.' },
-  { id: 20, name: 'Charlie', price: 0, category: 'Pets', image: 'https://images.unsplash.com/photo-1590425295536-fb3063462999?w=400&q=80', listingType: 'adopt', breed: 'Rabbit', age: '5 mos', gender: 'Male', verified: true, description: 'A quiet and gentle house rabbit.' },
+  { id: 16, name: 'Buddy', price: 1500, category: 'Pets', image: 'https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=400&q=80', listingType: 'adopt', breed: 'Indie Mix', age: '1 yr', gender: 'Male', verified: true, description: 'A friendly stray looking for a home.', videoUrl: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4' },
+  { id: 17, name: 'Lucy', price: 1000, category: 'Pets', image: 'https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?w=400&q=80', listingType: 'adopt', breed: 'Domestic Short Hair', age: '6 mos', gender: 'Female', verified: true, description: 'Loves to cuddle and play.', videoUrl: 'https://storage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4' },
+  { id: 18, name: 'Rocky', price: 2000, category: 'Pets', image: 'https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=400&q=80', listingType: 'adopt', breed: 'Labrador Mix', age: '2 yrs', gender: 'Male', verified: true, description: 'Loves fetch and long walks.', videoUrl: 'https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4' },
+  { id: 19, name: 'Misty', price: 1000, category: 'Pets', image: 'https://images.unsplash.com/photo-1513245543132-31f507416b26?w=400&q=80', listingType: 'adopt', breed: 'Calico Cat', age: '1.5 yrs', gender: 'Female', verified: true, description: 'Independent but sweet.', videoUrl: 'https://storage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4' },
+  { id: 20, name: 'Charlie', price: 0, category: 'Pets', image: 'https://images.unsplash.com/photo-1590425295536-fb3063462999?w=400&q=80', listingType: 'adopt', breed: 'Rabbit', age: '5 mos', gender: 'Male', verified: true, description: 'A quiet and gentle house rabbit.', videoUrl: 'https://storage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4' },
   
   // Food & Treats (10 items)
   { id: 5, name: 'Royal Canin Adult Dry Dog Food', price: 2800, mrp: 3000, category: 'Food & Treats', image: 'https://placehold.co/200x200/FFFBEB/B45309?text=Pet+Food', brand: 'Royal Canin', weight: '3kg', deliveryTime: 12, description: 'Balanced nutrition for adult dogs.', rating: 4.8, reviewCount: '5,210', unitPrice: '₹93.33/kg' },
@@ -57,19 +57,19 @@ export const FEATURED_PETS: Product[] = [
 ];
 
 export const MOCK_SERVICES: Service[] = [
-    { id: 1, name: 'Home Vet Visit', duration: '60 min', price: 2499, icon: 'VetIcon' },
+    { id: 1, name: 'Video Call Session', duration: '30 min', price: 1299, icon: 'VideoIcon' },
     { id: 2, name: 'Full Grooming', duration: '90 min', price: 1499, icon: 'PawPrintIcon' },
     { id: 3, name: 'Dog Walking', duration: '30 min', price: 199, icon: 'UserIcon' },
     { id: 4, name: 'Pet Sitting', duration: '1 Day', price: 999, icon: 'HomeIcon' },
 ];
 
 export const MOCK_DOCTORS: Doctor[] = [
-    { id: 1, name: 'Dr. Sarah Wilson', specialty: 'General Surgeon', experience: 8, distance: 1.2, rating: 4.9, initials: 'SW', clinicPrice: 500, homePrice: 1000 },
-    { id: 2, name: 'Dr. Amit Patel', specialty: 'Dermatology', experience: 12, distance: 3.5, rating: 4.7, initials: 'AP', clinicPrice: 800, homePrice: 1300 },
-    { id: 3, name: 'Dr. Priya Sharma', specialty: 'Nutritionist', experience: 5, distance: 2.1, rating: 4.8, initials: 'PS', clinicPrice: 600, homePrice: 900 },
-    { id: 4, name: 'Dr. Rohan Verma', specialty: 'Orthopedics', experience: 15, distance: 5.0, rating: 4.9, initials: 'RV', clinicPrice: 1000, homePrice: 1800 },
-    { id: 5, name: 'Dr. Anjali Singh', specialty: 'Cardiology', experience: 10, distance: 4.2, rating: 4.6, initials: 'AS', clinicPrice: 900, homePrice: 1500 },
-    { id: 6, name: 'Dr. Vikram Rao', specialty: 'General Physician', experience: 3, distance: 1.8, rating: 4.5, initials: 'VR', clinicPrice: 350, homePrice: 700 },
+    { id: 1, name: 'Dr. Sarah Wilson', specialty: 'General Surgeon', experience: 8, distance: 1.2, rating: 4.9, initials: 'SW', clinicPrice: 500, videoCallPrice: 800 },
+    { id: 2, name: 'Dr. Amit Patel', specialty: 'Dermatology', experience: 12, distance: 3.5, rating: 4.7, initials: 'AP', clinicPrice: 800, videoCallPrice: 1100 },
+    { id: 3, name: 'Dr. Priya Sharma', specialty: 'Nutritionist', experience: 5, distance: 2.1, rating: 4.8, initials: 'PS', clinicPrice: 600, videoCallPrice: 700 },
+    { id: 4, name: 'Dr. Rohan Verma', specialty: 'Orthopedics', experience: 15, distance: 5.0, rating: 4.9, initials: 'RV', clinicPrice: 1000, videoCallPrice: 1500 },
+    { id: 5, name: 'Dr. Anjali Singh', specialty: 'Cardiology', experience: 10, distance: 4.2, rating: 4.6, initials: 'AS', clinicPrice: 900, videoCallPrice: 1200 },
+    { id: 6, name: 'Dr. Vikram Rao', specialty: 'General Physician', experience: 3, distance: 1.8, rating: 4.5, initials: 'VR', clinicPrice: 350, videoCallPrice: 500 },
 ];
 
 export const MOCK_APPOINTMENTS: Appointment[] = [
@@ -85,7 +85,8 @@ export const MOCK_SELLER_ORDERS: SellerOrder[] = [
 
 export const MOCK_USER_BOOKINGS: UserBooking[] = [
     { id: 1, doctorName: 'Dr. Sarah Wilson', serviceName: 'Clinic Visit', date: 'Tomorrow', time: '11:00 AM', status: 'upcoming', doctorInitials: 'SW' },
-    { id: 2, doctorName: 'Dr. Priya Sharma', serviceName: 'Home Visit', date: 'Oct 28', time: '02:00 PM', status: 'upcoming', doctorInitials: 'PS' },
+    { id: 2, doctorName: 'Dr. Priya Sharma', serviceName: 'Video Call', date: 'Oct 28', time: '02:00 PM', status: 'upcoming', doctorInitials: 'PS' },
     { id: 3, doctorName: 'Dr. Amit Patel', serviceName: 'Clinic Visit', date: 'Sep 15', time: '09:00 AM', status: 'completed', doctorInitials: 'AP' },
-    { id: 4, doctorName: 'Dr. Sarah Wilson', serviceName: 'Home Visit', date: 'Aug 02', time: '04:00 PM', status: 'completed', doctorInitials: 'SW' },
+    // FIX: Changed `name` to `doctorName` to match the UserBooking interface.
+    { id: 4, doctorName: 'Dr. Sarah Wilson', serviceName: 'Video Call', date: 'Aug 02', time: '04:00 PM', status: 'completed', doctorInitials: 'SW' },
 ];

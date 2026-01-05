@@ -1,12 +1,13 @@
+
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { HomeIcon, StoreIcon, StethoscopeIcon, HeartIcon, UserIcon } from './icons';
+import { HomeIcon, StoreIcon, HeartIcon, UserIcon, GridIcon } from './icons';
 
 const CustomerBottomNav: React.FC = () => {
     const navItems = [
       { path: 'home', icon: HomeIcon, label: 'Home' },
       { path: 'shop', icon: StoreIcon, label: 'Shop' },
-      { path: 'vet', icon: StethoscopeIcon, label: 'Vet' },
+      { path: 'services', icon: GridIcon, label: 'Services' },
       { path: 'pets', icon: HeartIcon, label: 'Pets' },
       { path: 'profile', icon: UserIcon, label: 'Profile' },
     ];

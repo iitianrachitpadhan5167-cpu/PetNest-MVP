@@ -23,6 +23,12 @@ export interface Product {
   age?: string;
   gender?: 'Male' | 'Female';
   verified?: boolean;
+  videoUrl?: string;
+  advancePrice?: number;
+  breederInfo?: {
+      name: string;
+      location: string;
+  };
 }
 
 export interface CartItem extends Product {
@@ -46,7 +52,7 @@ export interface Doctor {
     rating: number;
     initials: string;
     clinicPrice: number;
-    homePrice: number;
+    videoCallPrice: number;
 }
 
 export interface Appointment {
