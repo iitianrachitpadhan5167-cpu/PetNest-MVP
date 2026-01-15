@@ -7,7 +7,8 @@ import { SirenIcon } from '../components/icons';
 const DoctorCard: React.FC<{ doctor: Doctor }> = ({ doctor }) => {
     const navigate = useNavigate();
 
-    const handleBooking = (visitType: 'Clinic' | 'Home', price: number) => {
+    // FIX: Changed visitType from 'Home' to 'Video Call' to match available Doctor properties.
+    const handleBooking = (visitType: 'Clinic' | 'Video Call', price: number) => {
         const service = {
             id: `doc-${doctor.id}-${visitType}`,
             name: `${visitType} Visit with ${doctor.name}`,
@@ -39,9 +40,10 @@ const DoctorCard: React.FC<{ doctor: Doctor }> = ({ doctor }) => {
                 <p>CLINIC VISIT</p>
                 <p>₹{doctor.clinicPrice}</p>
             </button>
-            <button onClick={() => handleBooking('Home', doctor.homePrice)} className="flex-1 bg-blue-600 text-white font-bold py-3 rounded-lg text-center">
-                <p>HOME VISIT</p>
-                <p>₹{doctor.homePrice}</p>
+            {/* FIX: Replaced 'homePrice' with 'videoCallPrice' and updated text to 'VIDEO CALL' to match Doctor type and data. */}
+            <button onClick={() => handleBooking('Video Call', doctor.videoCallPrice)} className="flex-1 bg-blue-600 text-white font-bold py-3 rounded-lg text-center">
+                <p>VIDEO CALL</p>
+                <p>₹{doctor.videoCallPrice}</p>
             </button>
         </div>
     </div>
